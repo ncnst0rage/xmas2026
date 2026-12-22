@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Xmas • Pre Computer Engineering and Robot</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--ink:#f1f6ff;--muted:#b9cce6;--gold:#ffda82;--line:rgba(187,218,255,.22)}
+body{margin:0;min-height:100vh;background:#07152e;color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif} #scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1} 
+main{width:min(1120px,94%);margin:auto;padding:0 0 48px} .hero{height:clamp(350px,47vh,490px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 8px 35px;text-shadow:0 3px 18px #081329}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.26em;color:#ffe3a0;background:#122646aa;border:1px solid #ffe3a055;border-radius:50px;padding:9px 17px}
+h1{font-size:clamp(22px,4.1vw,53px);line-height:1.12;max-width:850px;margin:19px 0 0;color:#f4f8ff;letter-spacing:-.035em;font-weight:850}
+.xmas{margin:4px 0 0;font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:clamp(54px,9vw,115px);line-height:1.12;letter-spacing:-.055em;background:linear-gradient(100deg,#ff729e 5%,#ffdb77 28%,#a4ffc8 50%,#82dfff 72%,#fba4ff 95%);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 3px 15px #ffb8dc55);text-shadow:none}
+.sub{margin:9px 0 0;color:#d8e8fc;font-size:clamp(12px,1.6vw,17px)}
+.panels{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.card{background:linear-gradient(145deg,rgba(15,38,70,.95),rgba(12,28,54,.94));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 40px #020b2260,inset 0 1px 0 #ffffff14;backdrop-filter:blur(12px)}
+.cardhead{display:flex;align-items:center;gap:11px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}.heading{display:flex;gap:10px;align-items:center}.icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#ffffff13;font-size:21px}h2{font-size:21px;margin:0;line-height:1.3} .caption{font-size:12px;color:var(--muted);margin:3px 0 0}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 7px}input{width:100%;border:1px solid var(--line);background:#071a34b8;border-radius:11px;padding:12px 13px;color:var(--ink);font:inherit;outline:none}input:focus{border-color:#8bdcff;box-shadow:0 0 0 3px #8bdcff25}input::placeholder{color:#91a7c2}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;font-weight:700} .save{margin-top:21px;width:100%;padding:13px;background:linear-gradient(110deg,#ffdb84,#ffb66f);color:#302036;box-shadow:0 5px 16px #ffbb5933}.save:hover{filter:brightness(1.08)}
+.searchbtn{padding:9px 13px;background:#274d76;color:#e2f4ff;border:1px solid var(--line);font-size:13px}.searchbox{margin-bottom:14px}.hidden{display:none!important}.status{font-size:13px;color:#a9f4c9;min-height:20px;margin:10px 0 0}.hint{font-size:12px;line-height:1.6;color:var(--muted);margin:10px 0 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th{text-align:left;color:#ffe3a0;background:#ffffff0d;font-size:12px}th,td{padding:12px 10px;border-bottom:1px solid #ffffff13}tr:last-child td{border-bottom:0}.number{color:#ffdf94;font-weight:700}.empty{text-align:center;color:var(--muted);padding:35px 12px;white-space:normal}.count{display:inline-block;font-size:12px;padding:5px 10px;border-radius:20px;background:#ffffff12;color:#c9ddf4;margin-top:13px}
+@media(max-width:760px){.panels{grid-template-columns:1fr}.card{padding:18px}.hero{height:340px}.eyebrow{font-size:10px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.hero h1{color:#e1f4ff;text-shadow:0 0 8px #8edfff,0 0 22px #4dacf9,0 0 45px #348bf5,0 3px 8px #071329;animation:skyshine 4s ease-in-out infinite alternate}
+.hero .xmas{filter:drop-shadow(0 0 9px #ff9deba0) drop-shadow(0 0 24px #8acbff88);animation:xmasglow 3.5s ease-in-out infinite alternate}
+@keyframes skyshine{from{opacity:.9}to{opacity:1;filter:brightness(1.14)}}
+@keyframes xmasglow{from{filter:drop-shadow(0 0 8px #ff9deba0) drop-shadow(0 0 19px #8acbff88)}to{filter:drop-shadow(0 0 13px #ff9debc0) drop-shadow(0 0 30px #8acbffaa)}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .xmas{animation:none}}
+.hero h1,.hero .xmas{font-family:"Segoe UI",Arial,sans-serif;font-style:normal;color:#fff0b8;background:none;letter-spacing:.025em;text-shadow:0 0 7px #ffe8a9aa,0 0 20px #ffd96b88,0 0 42px #ffc85755;filter:none;font-weight:500}
+.hero h1{font-size:clamp(23px,4vw,50px);line-height:1.2}
+.hero .xmas{font-size:clamp(48px,8vw,100px);font-weight:600;line-height:1.15;animation:skyshine 4s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero .xmas{animation:none}}
+.hero{position:relative}.hero .drone-title{position:absolute;opacity:0;pointer-events:none}#drones{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+select{width:100%;border:1px solid var(--line);background:#071a34;color:var(--ink);border-radius:11px;padding:12px 13px;font:inherit}select:focus{outline:2px solid #8bdcff}
+.copyright{text-align:center;color:#e2edfb;font-size:13px;letter-spacing:.08em;margin:30px 0 0;text-shadow:0 1px 5px #122744}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+<header class="hero"><canvas id="drones" role="img" aria-label="Happy Xmas"></canvas></header>
+<section class="panels">
+<form id="entry" class="card"><div class="cardhead"><h2>กรอกข้อมูล</h2></div>
+<label for="nickname">ชื่อเล่น</label><input id="nickname" required maxlength="60" autocomplete="off">
+<label for="student">เลขที่</label><input id="student" type="number" min="1" max="9999" step="1" required>
+<label for="room">ชั้น / ห้อง</label><select id="room" required><option value="" selected disabled></option><option value="4/5">4/5</option><option value="5/5">5/5</option><option value="6/5">6/5</option></select>
+<button class="save" type="submit">บันทึกข้อมูล</button><p class="status" id="status" role="status" aria-live="polite"></p></form>
+<section class="card" aria-label="รายชื่อผู้ร่วมกิจกรรม"><div class="cardhead"><p class="caption">รายชื่อผู้ร่วมกิจกรรม</p><button type="button" class="searchbtn" id="toggle" aria-expanded="false" aria-controls="searchbox">⌕ ค้นหาข้อมูล</button></div>
+<div id="searchbox" class="searchbox hidden"><label for="query">ค้นหาชื่อเล่น เลขของขวัญ ชั้น หรือเลขที่</label><input id="query" type="search" placeholder="พิมพ์คำค้นหา…"></div>
+<div class="tablewrap"><table><thead><tr><th>เบอร์ของขวัญ</th><th>ชื่อเล่น</th><th>ชั้น / ห้อง</th><th>เลขที่</th></tr></thead><tbody id="rows"></tbody></table></div><span class="count" id="count"></span></section>
+</section><footer class="copyright">© 2026 ncnst0rage</footer></main>
+<script>
+const $=id=>document.getElementById(id),key='xmas-gifts-prece-robot-v1';
+let records=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))records=saved.filter(r=>r&&Number.isInteger(r.id)&&typeof r.name==='string'&&typeof r.room==='string'&&typeof r.number==='string')}catch(e){}
+function render(){const q=$('query').value.trim().toLocaleLowerCase(),visible=records.filter(r=>[r.id,String(r.id).padStart(3,'0'),r.name,r.room,r.number].join(' ').toLocaleLowerCase().includes(q));const body=$('rows');body.replaceChildren();
+if(!visible.length && q){const td=document.createElement('td');td.colSpan=4;td.className='empty';td.textContent='ไม่พบข้อมูลที่ค้นหา';const tr=document.createElement('tr');tr.append(td);body.append(tr)}
+for(const r of visible){const tr=document.createElement('tr');[String(r.id).padStart(3,'0'),r.name,r.room,r.number].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===0)td.className='number';tr.append(td)});body.append(tr)}$('count').textContent=`แสดง ${visible.length} จาก ${records.length} รายชื่อ`}
+$('entry').addEventListener('submit',e=>{e.preventDefault();const name=$('nickname').value.trim(),room=$('room').value.trim(),number=$('student').value;if(!name||!room){$('status').textContent='กรุณากรอกชื่อเล่นและชั้น / ห้อง';return}const id=records.reduce((m,r)=>Math.max(m,r.id),0)+1;records.push({id,name,room,number});let stored=true;try{localStorage.setItem(key,JSON.stringify(records))}catch(e){stored=false}$('entry').reset();$('query').value='';render();$('status').textContent=`บันทึกเบอร์ของขวัญ ${String(id).padStart(3,'0')} แล้ว${stored?'':' (เก็บชั่วคราวในหน้านี้)'}`;$('nickname').focus()});
+$('toggle').addEventListener('click',()=>{const open=$('searchbox').classList.toggle('hidden')===false;$('toggle').setAttribute('aria-expanded',String(open));if(open)$('query').focus();else{$('query').value='';render()}});$('query').addEventListener('input',render);render();
+</script>
+<script>
+// Illustrated winter landscape, painted at the display's pixel density.
+const canvas=$('scene'),ctx=canvas.getContext('2d');let W=0,H=0,dpr=1,trees=[],flakes=[],stars=[],bursts=[],lastBurst=0,frame=0;
+let seed=842;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,2);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);seed=842;
+stars=Array.from({length:Math.round(W*H/6500)},()=>({x:rand()*W,y:rand()*H*.72,r:.5+rand()*1.5,p:rand()*6.28}));
+flakes=Array.from({length:Math.min(220,Math.max(65,W*H/8500))},()=>({x:rand()*W,y:rand()*H,r:1+rand()*2.3,v:12+rand()*27,p:rand()*6.28}));
+trees=[];const base=Math.min(H*.46,440);for(const side of [-1,1]){for(let i=0;i<5;i++){const x=side<0?W*(.015+i*.038):W*(.985-i*.038);const h=base*(.92-i*.12)*( .9+rand()*.16);trees.push({x,y:base+18+i*8,h,seed:Math.floor(rand()*1e6),lit:i<3})}}trees.sort((a,b)=>a.h-b.h);bursts=[];lastBurst=0}
+function circle(x,y,r,c){ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function glow(x,y,r,c){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');circle(x,y,r,g)}
+function hill(y,amp,col,phase){ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,y);for(let x=0;x<=W+12;x+=12)ctx.lineTo(x,y+Math.sin(x/W*9+phase)*amp+Math.sin(x/W*19+phase)*amp*.35);ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+function tree(t,time){let s=t.seed;function r(){s=(s*1664525+1013904223)>>>0;return s/4294967296}const {x,y,h}=t;ctx.save();ctx.translate(x,y);ctx.fillStyle='#614b40';ctx.fillRect(-h*.025,-h*.12,h*.05,h*.16);
+for(let j=0;j<8;j++){const top=-h+j*h*.103,bot=top+h*.23,wide=h*(.07+j*.035);ctx.beginPath();ctx.moveTo(0,top);ctx.quadraticCurveTo(-wide*.35,top+h*.12,-wide,bot);for(let k=0;k<=12;k++){const xx=-wide+2*wide*k/12;ctx.lineTo(xx,bot+(k%2?1:-1)*h*(.008+r()*.018))}ctx.quadraticCurveTo(wide*.4,top+h*.1,0,top);ctx.fillStyle=['#207d70','#176858','#125548','#164e42'][j%4];ctx.fill();
+ctx.beginPath();ctx.moveTo(0,top);ctx.quadraticCurveTo(-wide*.45,top+h*.13,-wide*.87,bot-h*.014);ctx.quadraticCurveTo(-wide*.35,bot-h*.065,0,top);ctx.fillStyle='#8cd8c153';ctx.fill();
+for(let k=0;k<4;k++){const xx=(r()*1.4-.7)*wide, yy=top+h*(.11+r()*.09);ctx.strokeStyle='#83cbb747';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+wide*.14,yy-h*.025);ctx.stroke()}}
+if(t.lit){const colors=['#ffdd72','#ff668e','#70eaff','#b994ff','#81ffad'];function bulb(xx,yy,c,phase){const pulse=.5+.5*Math.sin(time*(1.7+(phase%1)*1.3)+phase*8);ctx.globalAlpha=.38+.62*pulse;glow(xx,yy,h*(.018+.03*pulse),c+'99');circle(xx,yy,Math.max(1.7,h*.012),c);ctx.globalAlpha=1}
+for(let j=0;j<4;j++){const yy=-h*.77+j*h*.19,ww=h*(.06+j*.063);ctx.beginPath();ctx.moveTo(-ww,yy);ctx.quadraticCurveTo(0,yy+h*.10,ww,yy-h*.014);ctx.strokeStyle='#e6c77d';ctx.lineWidth=Math.max(1,h*.008);ctx.stroke();for(let k=0;k<5+j*2;k++){const f=k/(4+j*2),xx=-ww+2*ww*f,by=yy+Math.sin(f*Math.PI)*h*.045;bulb(xx,by,colors[(k+j)%5],r()*20)}}
+for(let j=0;j<10;j++){const yy=-h*(.18+r()*.62),ww=h*(-yy/h*.28);bulb((r()*2-1)*ww,yy,colors[j%5],r()*20)}
+}ctx.restore()}
+function addBurst(){const side=rand()<.5;const x=W*(side?.13+rand()*.16:.71+rand()*.16),y=Math.min(H*.31,70+rand()*H*.23);const colors=['#ff87b7','#83e7ff','#ffda79','#b39aff','#91ffbf'];bursts.push({x,y,age:0,c:colors[Math.floor(rand()*colors.length)],r:Math.min(W*.13,95)*( .7+rand()*.45),particles:Array.from({length:48},(_,i)=>({a:i*Math.PI*2/48,v:.7+rand()*.4}))})}
+function draw(ms){const time=ms/1000;const dt=Math.min(.04,frame?(ms-frame)/1000:.016);frame=ms;ctx.clearRect(0,0,W,H);
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#07112c');sky.addColorStop(.43,'#153565');sky.addColorStop(.72,'#30587b');sky.addColorStop(1,'#87b5d4');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+glow(W*.5,H*.23,Math.max(W*.38,H*.35),'#47689a55');for(const s of stars){ctx.globalAlpha=.45+.5*(.5+.5*Math.sin(time*1.4+s.p));circle(s.x,s.y,s.r,'#dcecff')}ctx.globalAlpha=1;
+const ground=Math.min(H*.46,440);hill(ground*.86,ground*.085,'#45658a',1);hill(ground*.94,ground*.075,'#6384a5',3);hill(ground*1.03,ground*.045,'#b0cee4',1);
+if(time-lastBurst>2.1||!lastBurst){addBurst();lastBurst=time}for(const b of bursts){b.age+=dt;const a=b.age/1.7;if(a>1)continue;ctx.globalAlpha=Math.max(0,1-a);for(const p of b.particles){const rad=b.r*(1-Math.pow(1-a,2))*p.v;const x=b.x+Math.cos(p.a)*rad,y=b.y+Math.sin(p.a)*rad+20*a*a;const tail=Math.max(0,rad-12*(1-a));ctx.beginPath();ctx.moveTo(b.x+Math.cos(p.a)*tail,b.y+Math.sin(p.a)*tail+20*a*a);ctx.lineTo(x,y);ctx.strokeStyle=b.c;ctx.lineWidth=1.6;ctx.stroke();circle(x,y,2*(1-a)+.5,'#fff0ce')}}ctx.globalAlpha=1;bursts=bursts.filter(b=>b.age<1.7);
+for(const t of trees)tree(t,time);hill(ground+33,12,'#c1dbed',2);hill(H*.88,12,'#a9cce4',3);hill(H*.96,10,'#d6e9f4',0);
+for(const f of flakes){f.y+=f.v*dt;f.x+=Math.sin(time*.8+f.p)*9*dt-5*dt;if(f.y>H+5){f.y=-5;f.x=rand()*W}if(f.x< -5)f.x=W+4;ctx.globalAlpha=.45+f.r*.15;circle(f.x,f.y,f.r,'#f1f8ff')}ctx.globalAlpha=1;requestAnimationFrame(draw)}
+resize();addEventListener('resize',resize);requestAnimationFrame(draw);
+</script>
+<script>
+const dc=$('drones'),dctx=dc.getContext('2d');let points=[],dw=0,dh=0;
+function arrangeDrones(){const box=dc.getBoundingClientRect();dw=box.width;dh=box.height;const scale=Math.min(devicePixelRatio||1,2);dc.width=dw*scale;dc.height=dh*scale;dctx.setTransform(scale,0,0,scale,0,0);
+const mask=document.createElement('canvas');mask.width=Math.ceil(dw);mask.height=Math.ceil(dh);const m=mask.getContext('2d');const size=Math.min(120,dw*.145);m.font=`600 ${size}px "Segoe UI", Arial, sans-serif`;m.textAlign='center';m.textBaseline='middle';m.fillStyle='#fff';m.fillText('Happy Xmas',dw/2,dh*.46);
+const data=m.getImageData(0,0,mask.width,mask.height).data;points=[];const gap=Math.max(3,Math.min(6,size/21));for(let y=0;y<dh;y+=gap)for(let x=0;x<dw;x+=gap){const i=(Math.floor(y)*mask.width+Math.floor(x))*4;if(data[i+3]>125)points.push({x,y,p:Math.random()*Math.PI*2})}}
+function flyDrones(ms){dctx.clearRect(0,0,dw,dh);const t=ms/1000;for(const p of points){const x=p.x+Math.sin(t*.7+p.p)*.55,y=p.y+Math.sin(t*.9+p.p)*.65+Math.sin(t*.55)*2;const a=.78+.22*Math.sin(t*1.8+p.p);dctx.globalAlpha=a*.23;dctx.fillStyle='#ffdf80';dctx.beginPath();dctx.arc(x,y,3.5,0,Math.PI*2);dctx.fill();dctx.globalAlpha=a;dctx.fillStyle='#fff0b8';dctx.beginPath();dctx.arc(x,y,1.35,0,Math.PI*2);dctx.fill()}dctx.globalAlpha=1;requestAnimationFrame(flyDrones)}
+arrangeDrones();addEventListener('resize',arrangeDrones);requestAnimationFrame(flyDrones);
+</script>
+</body></html>
