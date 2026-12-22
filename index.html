@@ -33,13 +33,15 @@ button{font:inherit;cursor:pointer;border:0;border-radius:11px;font-weight:700} 
 select{width:100%;border:1px solid var(--line);background:#071a34;color:var(--ink);border-radius:11px;padding:12px 13px;font:inherit}select:focus{outline:2px solid #8bdcff}
 .copyright{text-align:center;color:#e2edfb;font-size:13px;letter-spacing:.08em;margin:30px 0 0;text-shadow:0 1px 5px #122744}
 .listactions{display:flex;gap:8px;flex-wrap:wrap}.deleteall,.deleteone{background:#642e43;color:#ffe1e7;border:1px solid #e78b9d55;padding:8px 12px;font-size:13px}.deleteall:hover,.deleteone:hover{background:#863b50}.deleteall:disabled{opacity:.45;cursor:default}.actioncell{width:82px;overflow:hidden;padding:5px 8px}.deleteone{transform:translateX(110%);opacity:0;transition:transform .22s ease,opacity .22s ease}.recordrow:hover .deleteone,.recordrow:focus-within .deleteone{transform:translateX(0);opacity:1}.deleteone:focus-visible,.deleteall:focus-visible{outline:2px solid #ffdc94;outline-offset:2px}@media(hover:none){.deleteone{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.deleteone{transition:none}}
+.page-nav{display:flex;gap:9px;margin:0 0 16px}.page-nav a{color:var(--ink);text-decoration:none;background:#183656;border:1px solid var(--line);padding:9px 16px;border-radius:11px;font-size:14px}.page-nav a[aria-current=page]{background:#31577f;color:#ffe3a0}.drawpanel{display:grid;gap:16px}.drawlists{display:grid;grid-template-columns:1fr 1fr;gap:16px}.drawlist{list-style:none;padding:0;margin:12px 0 0}.drawlist li{padding:10px 4px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.drawform{max-width:420px}.drawform .save{margin-top:12px}.drawtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.drawmessage{color:#ffe3a0;font-size:14px;min-height:20px}.drawlists h2{color:#ffe3a0}@media(max-width:760px){.drawlists{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <main>
 <header class="hero"><canvas id="drones" role="img" aria-label="Happy Xmas"></canvas></header>
-<section class="panels">
+<nav class="page-nav" aria-label="หน้าเว็บ"><a href="#home" id="homeLink">รายชื่อ</a><a href="#draw" id="drawLink">สุ่มรายชื่อ</a></nav>
+<section class="panels" id="homePage">
 <form id="entry" class="card"><div class="cardhead"><h2>กรอกข้อมูล</h2></div>
 <label for="nickname">ชื่อเล่น</label><input id="nickname" required maxlength="60" autocomplete="off">
 <label for="student">เลขที่</label><input id="student" type="number" min="1" max="9999" step="1" required>
@@ -48,17 +50,31 @@ select{width:100%;border:1px solid var(--line);background:#071a34;color:var(--in
 <section class="card" aria-label="รายชื่อผู้ร่วมกิจกรรม"><div class="cardhead"><p class="caption">รายชื่อผู้ร่วมกิจกรรม</p><div class="listactions"><button type="button" class="searchbtn" id="toggle" aria-expanded="false" aria-controls="searchbox">⌕ ค้นหาข้อมูล</button><button type="button" class="deleteall" id="deleteall">ลบทั้งหมด</button></div></div>
 <div id="searchbox" class="searchbox hidden"><label for="query">ค้นหาชื่อเล่น เลขของขวัญ ชั้น หรือเลขที่</label><input id="query" type="search" placeholder="พิมพ์คำค้นหา…"></div>
 <div class="tablewrap"><table><thead><tr><th>เบอร์ของขวัญ</th><th>ชื่อเล่น</th><th>ชั้น / ห้อง</th><th>เลขที่</th><th aria-label="จัดการรายชื่อ"></th></tr></thead><tbody id="rows"></tbody></table></div><span class="count" id="count"></span></section>
+</section>
+<section id="drawPage" class="drawpanel hidden" aria-label="ระบบสุ่มรายชื่อ">
+<div class="card"><h2>สุ่มรายชื่อ</h2><form class="drawform" id="drawForm"><label for="drawCount">จำนวนที่ต้องการสุ่ม</label><input id="drawCount" type="number" min="1" step="1" value="1" required><div class="drawtools"><button type="submit" class="save">เริ่มสุ่ม</button></div></form><p id="drawMessage" class="drawmessage" role="status" aria-live="polite"></p><button type="button" id="resetDraw" class="searchbtn">เริ่มการสุ่มใหม่</button></div>
+<div class="drawlists"><section class="card"><h2>ชื่อออกแล้ว</h2><ul id="drawnList" class="drawlist"></ul></section><section class="card"><h2>ชื่อยังไม่ออก</h2><ul id="remainingList" class="drawlist"></ul></section></div>
 </section><footer class="copyright">© 2026 ncnst0rage</footer></main>
 <script>
 const $=id=>document.getElementById(id),key='xmas-gifts-prece-robot-v1';
 let records=[];try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))records=saved.filter(r=>r&&Number.isInteger(r.id)&&typeof r.name==='string'&&typeof r.room==='string'&&typeof r.number==='string')}catch(e){}
+const drawKey=key+'-draw';let drawn=[];try{const saved=JSON.parse(localStorage.getItem(drawKey)||'[]');if(Array.isArray(saved))drawn=[...new Set(saved.filter(id=>records.some(r=>r.id===id)))]}catch(e){}
+function saveDraw(){try{localStorage.setItem(drawKey,JSON.stringify(drawn))}catch(e){$('drawMessage').textContent='ไม่สามารถบันทึกผลสุ่มในเบราว์เซอร์ได้'}}
+function renderDraw(){drawn=drawn.filter(id=>records.some(r=>r.id===id));const selected=drawn.map(id=>records.find(r=>r.id===id)),remaining=records.filter(r=>!drawn.includes(r.id));
+function fill(id,items){const list=$(id);list.replaceChildren();if(!items.length){const li=document.createElement('li');li.textContent='—';list.append(li)}for(const r of items){const li=document.createElement('li');li.textContent=`${String(r.id).padStart(3,'0')} · ${r.name} · ${r.room} · เลขที่ ${r.number}`;list.append(li)}}
+fill('drawnList',selected);fill('remainingList',remaining);$('drawCount').max=Math.max(1,remaining.length);$('drawForm').querySelector('button').disabled=remaining.length===0;}
+function showPage(){const isDraw=location.hash==='#draw';$('homePage').classList.toggle('hidden',isDraw);$('drawPage').classList.toggle('hidden',!isDraw);$('homeLink').setAttribute('aria-current',isDraw?'false':'page');$('drawLink').setAttribute('aria-current',isDraw?'page':'false');if(isDraw)renderDraw()}
+$('drawForm').addEventListener('submit',e=>{e.preventDefault();const pool=records.filter(r=>!drawn.includes(r.id)),n=Number($('drawCount').value);if(!Number.isInteger(n)||n<1||n>pool.length){$('drawMessage').textContent=`กรุณาเลือก 1 ถึง ${pool.length} คน`;return}
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const winners=pool.slice(0,n);drawn.push(...winners.map(r=>r.id));$('drawMessage').textContent=`สุ่มออก ${n} คนแล้ว · ${winners.map(r=>r.name).join(', ')}`;saveDraw();renderDraw()});
+$('resetDraw').addEventListener('click',()=>{if(drawn.length&&confirm('เริ่มสุ่มใหม่และคืนรายชื่อทุกคนเข้ารอบใช่ไหม?')){drawn=[];$('drawMessage').textContent='เริ่มรอบใหม่แล้ว';saveDraw();renderDraw()}});
+addEventListener('hashchange',showPage);
 function render(){const q=$('query').value.trim().toLocaleLowerCase(),visible=records.filter(r=>[r.id,String(r.id).padStart(3,'0'),r.name,r.room,r.number].join(' ').toLocaleLowerCase().includes(q));const body=$('rows');body.replaceChildren();
 if(!visible.length && q){const td=document.createElement('td');td.colSpan=5;td.className='empty';td.textContent='ไม่พบข้อมูลที่ค้นหา';const tr=document.createElement('tr');tr.append(td);body.append(tr)}
 for(const r of visible){const tr=document.createElement('tr');tr.className='recordrow';[String(r.id).padStart(3,'0'),r.name,r.room,r.number].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===0)td.className='number';tr.append(td)});const cell=document.createElement('td');cell.className='actioncell';const del=document.createElement('button');del.type='button';del.className='deleteone';del.textContent='ลบ';del.setAttribute('aria-label',`ลบ ${r.name}`);del.addEventListener('click',()=>{if(confirm(`ลบรายชื่อ ${r.name} ใช่ไหม?`)){records=records.filter(x=>x!==r);saveRecords();render()}});cell.append(del);tr.append(cell);body.append(tr)}$('count').textContent=`แสดง ${visible.length} จาก ${records.length} รายชื่อ`;$('deleteall').disabled=records.length===0}
-function saveRecords(){try{localStorage.setItem(key,JSON.stringify(records));return true}catch(e){$('status').textContent='ไม่สามารถบันทึกการเปลี่ยนแปลงในเบราว์เซอร์ได้';return false}}
+function saveRecords(){drawn=drawn.filter(id=>records.some(r=>r.id===id));saveDraw();try{localStorage.setItem(key,JSON.stringify(records));return true}catch(e){$('status').textContent='ไม่สามารถบันทึกการเปลี่ยนแปลงในเบราว์เซอร์ได้';return false}}
 $('deleteall').addEventListener('click',()=>{if(records.length&&confirm('ลบรายชื่อทั้งหมดใช่ไหม? การลบนี้ไม่สามารถย้อนกลับได้')){records=[];saveRecords();render()}});
 $('entry').addEventListener('submit',e=>{e.preventDefault();const name=$('nickname').value.trim(),room=$('room').value.trim(),number=$('student').value;if(!name||!room){$('status').textContent='กรุณากรอกชื่อเล่นและชั้น / ห้อง';return}const id=records.reduce((m,r)=>Math.max(m,r.id),0)+1;records.push({id,name,room,number});let stored=true;try{localStorage.setItem(key,JSON.stringify(records))}catch(e){stored=false}$('entry').reset();$('query').value='';render();$('status').textContent=`บันทึกเบอร์ของขวัญ ${String(id).padStart(3,'0')} แล้ว${stored?'':' (เก็บชั่วคราวในหน้านี้)'}`;$('nickname').focus()});
-$('toggle').addEventListener('click',()=>{const open=$('searchbox').classList.toggle('hidden')===false;$('toggle').setAttribute('aria-expanded',String(open));if(open)$('query').focus();else{$('query').value='';render()}});$('query').addEventListener('input',render);render();
+$('toggle').addEventListener('click',()=>{const open=$('searchbox').classList.toggle('hidden')===false;$('toggle').setAttribute('aria-expanded',String(open));if(open)$('query').focus();else{$('query').value='';render()}});$('query').addEventListener('input',render);render();showPage();
 </script>
 <script>
 // Illustrated winter landscape, painted at the display's pixel density.
